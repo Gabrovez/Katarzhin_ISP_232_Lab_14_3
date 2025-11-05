@@ -24,5 +24,23 @@ namespace InvoiceManagement
         {
             InitializeComponent();
         }
+
+        private void OnLoginBthClicked(object sender, RoutedEventArgs e)
+        {
+            var passwordEntered = PasswordBox.Password;
+            string? envPw = Environment.GetEnvironmentVariable("InvoiceManagement");
+            switch (envPw)
+            {
+                case null:
+                    MessageBox.Show("Environment variable not found");
+                    break;
+                case var pw when pw == passwordEntered:
+                    MessageBox.Show("Right password is entered");
+                    break;
+                default:
+                    MessageBox.Show("Wrong password is entered");
+                    break;
+            }
+        }
     }
 }
